@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Differentiable Quadratic Programming Learning for Constrained Hyperspectral Imagery Uplifting from RGB">
+    <title>dQPSU: Differentiable Quadratic Programming Learning for Constrained Hyperspectral Imagery Uplifting from RGB</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+    <link rel="stylesheet" href="./static/css/bulma.min.css">
+    <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="./static/css/index.css">
+
+    <script>
+        window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script defer src="./static/js/fontawesome.all.min.js"></script>
+
+    <style>
+        .caption {
+            font-family: Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif;
+            margin-top: 8px;
+            text-align: justify;
+        }
+        .figure-img { display: block; margin: 0 auto; max-width: 100%; }
+    </style>
+</head>
+
+<body>
+    <section class="hero">
+        <div class="hero-body">
+            <div class="container is-max-desktop">
+                <div class="columns is-centered">
+                    <div class="column has-text-centered">
+                        <h1 class="title is-2 publication-title">Differentiable Quadratic Programming Learning for Constrained Hyperspectral Imagery Uplifting from RGB</h1>
+                        <div class="is-size-5 publication-authors">
+                            <span class="author-block">
+                                <a target="_blank" href="https://sites.google.com/umbc.edu/baixue/bai-xue">Bai Xue</a><sup>1*</sup>,
+                            </span>
+                            <span class="author-block">
+                                <a target="_blank" href="https://junzhoupro.github.io/">Jun Zhou</a><sup>1*</sup>,
+                            </span>
+                            <span class="author-block">
+                                <a target="_blank" href="https://graphics.cs.yale.edu/people/holly-rushmeier">Holly Rushmeier</a><sup>1</sup>
+                            </span>
+                        </div>
+
+                        <div class="is-size-6 publication-authors">
+                            <span class="author-block"><sup>1</sup>Yale University</span>
+                            <span class="author-block">&nbsp;&nbsp;<sup>*</sup>Equal contribution</span>
+                        </div>
+
+                        <div class="is-size-5 column has-text-centered">
+                            Computer Graphics Forum <b>(2026)</b>
+                        </div>
+
+                        <div class="column has-text-centered">
+                            <div class="publication-links">
+                                <span class="link-block">
+                                    <a target="_blank" href="paper.pdf" class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                                        <span>Paper</span>
+                                    </a>
+                                </span>
+                                <span class="link-block">
+                                    <a class="external-link button is-normal is-rounded is-dark" disabled style="cursor: default;">
+                                        <span class="icon"><i class="fab fa-github"></i></span>
+                                        <span>Code (coming soon)</span>
+                                    </a>
+                                </span>
+                                <span class="link-block">
+                                    <a target="_blank" href="https://huggingface.co/datasets/CaiYuanhao/MST-plus-plus" class="external-link button is-normal is-rounded is-dark">
+                                        <span class="icon"><i class="fas fa-database"></i></span>
+                                        <span>Data</span>
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container is-max-desktop">
+            <!-- Abstract. -->
+            <div class="columns is-centered has-text-centered">
+                <div class="column is-four-fifths">
+                    <h2 class="title is-3">Abstract</h2>
+                    <div class="content has-text-justified">
+                        <p>
+                            Spectral information is valuable in rendering because it enables physically accurate simulation of light&ndash;material interactions and improved color reproduction.
+                            However, hyperspectral acquisition systems are typically expensive, slow, and complex to calibrate. We propose a physically constrained spectral uplifting framework
+                            that guarantees color preservation during spectral reconstruction from RGB images. Our method uses differentiable Quadratic Programming (dQP). Spectral reconstruction is
+                            modeled as a constrained optimization problem embedded within an end-to-end deep learning architecture. Color information is preserved by enforcing physical constraints
+                            that ensure the reconstructed spectra project back to the input RGB values under known spectral response functions (SRFs). To train our method efficiently, we introduce
+                            a domain-shifting strategy that enables the dQP module to adapt pretrained backbone networks, reducing training cost and accelerating convergence. Additionally, we design
+                            a luminance-based photometric augmentation strategy and a forward&ndash;inverse luminance scaling procedure that allows our method to process high dynamic range (HDR) inputs
+                            while preserving physical constraints. To reduce the memory overhead of the dQP, we employ a patch reconstruction strategy combined with 2D overlap-add (OLA) blending to
+                            eliminate boundary artifacts. Results show that our approach achieves accurate spectral reconstruction while preserving color. We show the method's effectiveness in
+                            downstream applications such as spectral rendering.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!--/ Abstract. -->
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container is-max-desktop">
+            <!-- Method. -->
+            <div class="columns is-centered">
+                <div class="column is-full-width">
+                    <h2 class="title is-3">Method</h2>
+                    <div class="content has-text-justified">
+                        <img src="assets/figure1.png" class="figure-img" style="width: 75%;" alt="Overview of the dQPSU network" />
+                        <p class="caption">
+                            <b>Overview of our differentiable quadratic programming spectral uplifting (dQPSU) network.</b> The backbone predicts an initial spectrum; the domain-shift module
+                            maps it into the dQP domain; the dQP layer enforces \(\mathbf{A}\mathbf{z}=\mathbf{c}\) and \(\mathbf{0}\le\mathbf{z}\le\mathbf{1}\) under the assumed SRFs.
+                        </p>
+                        <p>
+                            dQPSU takes an RGB image as input and predicts its corresponding hyperspectral image. We use MST++ as the backbone without modification. Because a purely data-driven
+                            backbone does not guarantee that the reconstructed spectrum reproduces the input RGB when projected through the SRFs, we append a differentiable quadratic programming
+                            module that solves, per pixel,
+                        </p>
+                        \[ \min_{\mathbf{z}}\ \tfrac{1}{2}\mathbf{z}^T\mathbf{L}\mathbf{z}+\mathbf{q}^T\mathbf{z}\quad \text{s.t.}\quad \mathbf{M}\mathbf{z}=\mathbf{c},\ \ \mathbf{0}\le\mathbf{z}\le\mathbf{1}, \]
+                        <p>
+                            where \(\mathbf{L}\) is the Laplacian matrix that promotes smooth spectra, \(\mathbf{M}\) is defined by the SRFs, and \(\mathbf{c}\) is the input RGB value. The equality
+                            constraint guarantees that the output spectrum exactly preserves the input color. A <b>domain-shift</b> module bridges the backbone output and the dQP input, which lets us
+                            reuse pretrained backbone weights and speeds up convergence. Luminance-based augmentation and forward&ndash;inverse luminance scaling extend the method to HDR inputs, and a
+                            <b>patch reconstruction</b> strategy with 2D overlap-add blending keeps memory usage low without boundary artifacts.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!--/ Method. -->
+
+            <!-- Results. -->
+            <div class="columns is-centered">
+                <div class="column is-full-width">
+                    <h2 class="title is-3">Results</h2>
+                    <div class="content has-text-justified">
+                        <img src="assets/figure4.png" class="figure-img" alt="Comparison of reconstructed RGB images and spectral signatures" />
+                        <p class="caption">
+                            <b>Comparison of reconstructed RGB images and their corresponding spectral signatures</b> (from the regions highlighted by the yellow boxes). For each scene we show the
+                            reprojected RGB image, the \(\Delta E_{00}\) error and the RMSE against the ground truth. Our method preserves the input color (near-zero \(\Delta E_{00}\)) while
+                            recovering spectra that closely follow the ground truth.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!--/ Results. -->
+        </div>
+    </section>
+
+    <section class="section" id="BibTeX">
+        <div class="container is-max-desktop content">
+            <h2 class="title">BibTeX</h2>
+            <pre><code>@article{xue2026dqpsu,
+    title={Differentiable Quadratic Programming Learning for Constrained Hyperspectral Imagery Uplifting from RGB},
+    author={Xue, Bai and Zhou, Jun and Rushmeier, Holly},
+    journal={Computer Graphics Forum},
+    year={2026}
+}</code></pre>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-8">
+                    <div class="content">
+                        <p>
+                            This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+                                Commons Attribution-ShareAlike 4.0 International License</a>.
+                        </p>
+                        <p>
+                            This webpage is built with the template from <a href="https://github.com/nerfies/nerfies.github.io">NeRFies</a>. We sincerely thank <a href="https://keunhong.com/">Keunhong
+                                Park</a> for developing and open-sourcing this template.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
